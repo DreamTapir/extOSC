@@ -114,8 +114,16 @@ namespace extOSC.Editor.Panels
 
 		public void Refresh()
 		{
+#if UNITY_6000_4_OR_NEWER
+			_transmitters = Object.FindObjectsByType<OSCTransmitter>(FindObjectsInactive.Exclude);
+			_receivers = Object.FindObjectsByType<OSCReceiver>(FindObjectsInactive.Exclude);
+#elif UNITY_2023_1_OR_NEWER
+			_transmitters = Object.FindObjectsByType<OSCTransmitter>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
+			_receivers = Object.FindObjectsByType<OSCReceiver>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
+#else
 			_transmitters = Object.FindObjectsOfType<OSCTransmitter>();
 			_receivers = Object.FindObjectsOfType<OSCReceiver>();
+#endif
 		}
 
 		#endregion

@@ -48,7 +48,9 @@ namespace extOSC.UI
 			var remotePort = 7000;
 			var localPort = 7000;
 
-#if UNITY_2023_1_OR_NEWER
+#if UNITY_6000_4_OR_NEWER
+			var transmitters = GameObject.FindObjectsByType<OSCTransmitter>(FindObjectsInactive.Exclude);
+#elif UNITY_2023_1_OR_NEWER
 			var transmitters = GameObject.FindObjectsByType<OSCTransmitter>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
 #else
 			var transmitters = GameObject.FindObjectsOfType<OSCTransmitter>();
@@ -60,7 +62,9 @@ namespace extOSC.UI
 					remotePort = transmitter.RemotePort + 1;
 			}
 
-#if UNITY_2023_1_OR_NEWER
+#if UNITY_6000_4_OR_NEWER
+			var receivers = GameObject.FindObjectsByType<OSCReceiver>(FindObjectsInactive.Exclude);
+#elif UNITY_2023_1_OR_NEWER
 			var receivers = GameObject.FindObjectsByType<OSCReceiver>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
 #else
 			var receivers = GameObject.FindObjectsOfType<OSCReceiver>();
