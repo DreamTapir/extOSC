@@ -1,6 +1,9 @@
 ﻿/* Copyright (c) 2024 dr. ext (Vladimir Sigalkin) */
 
 using UnityEditor;
+#if UNITY_2021_2_OR_NEWER
+using UnityEditor.Build;
+#endif
 
 using System;
 using System.Linq;
@@ -37,7 +40,12 @@ namespace extOSC.Editor
 				if (!CheckBuildTarget(targetGroup)) continue;
 
 				// Get all defines.
+#if UNITY_2021_2_OR_NEWER
+				var namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(targetGroup);
+				var definesString = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
+#else
 				var definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(targetGroup);
+#endif
 				var defines = definesString.Split(';').ToList();
 
 				// Setup defines.
@@ -52,7 +60,11 @@ namespace extOSC.Editor
 				}
 
 				// Store new defines.
+#if UNITY_2021_2_OR_NEWER
+				PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, string.Join(";", defines));
+#else
 				PlayerSettings.SetScriptingDefineSymbolsForGroup(targetGroup, string.Join(";", defines));
+#endif
 			}
 		}
 
@@ -61,7 +73,15 @@ namespace extOSC.Editor
 			// Get current define group.
 			var currentBuildTarget = EditorUserBuildSettings.selectedBuildTargetGroup;
 			
+#if UNITY_2021_2_OR_NEWER
+			if (currentBuildTarget == BuildTargetGroup.Unknown)
+				return false;
+
+			var namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(currentBuildTarget);
+			var definesString = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
+#else
 			var definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(currentBuildTarget);
+#endif
 			var defines = definesString.Split(';');
 
 			// Check contain defines.

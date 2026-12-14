@@ -241,3 +241,10 @@ v1.22
 
 - Updated Editor version 2029 -> 6000.3.15.
 - Fixed cannot unpack blob.
+
+-----
+v1.23
+-----
+
+- Updated Editor version to 6000.7.0f1.
+- Added Unity 6.4+ compatibility and fixed obsolete API warnings.

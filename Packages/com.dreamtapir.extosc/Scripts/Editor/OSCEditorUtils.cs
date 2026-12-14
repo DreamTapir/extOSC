@@ -70,7 +70,13 @@ namespace extOSC.Editor
 
 		public static void FindObjects<T>(Func<T, string> namingCallback, bool withNone, out GUIContent[] contents, out T[] objects) where T : Object
 		{
+#if UNITY_6000_4_OR_NEWER
+			var sceneObjects = Object.FindObjectsByType<T>(FindObjectsInactive.Exclude);
+#elif UNITY_2023_1_OR_NEWER
+			var sceneObjects = Object.FindObjectsByType<T>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
+#else
 			var sceneObjects = Object.FindObjectsOfType<T>();
+#endif
 			var offset = 0;
 			var count = sceneObjects.Length;
 
@@ -101,7 +107,13 @@ namespace extOSC.Editor
 
 		public static OSCReceiver FindReceiver(int localPort)
 		{
+#if UNITY_6000_4_OR_NEWER
+			var receivers = Object.FindObjectsByType<OSCReceiver>(FindObjectsInactive.Exclude);
+#elif UNITY_2023_1_OR_NEWER
+			var receivers = Object.FindObjectsByType<OSCReceiver>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
+#else
 			var receivers = Object.FindObjectsOfType<OSCReceiver>();
+#endif
 
 			foreach (var receiver in receivers)
 			{
@@ -114,7 +126,13 @@ namespace extOSC.Editor
 
 		public static OSCTransmitter FindTransmitter(string remoteHost, int remotePort)
 		{
+#if UNITY_6000_4_OR_NEWER
+			var transmitters = Object.FindObjectsByType<OSCTransmitter>(FindObjectsInactive.Exclude);
+#elif UNITY_2023_1_OR_NEWER
+			var transmitters = Object.FindObjectsByType<OSCTransmitter>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
+#else
 			var transmitters = Object.FindObjectsOfType<OSCTransmitter>();
+#endif
 
 			foreach (var transmitter in transmitters)
 			{
